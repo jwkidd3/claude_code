@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Skills & Tool Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/monokai.min.css">
+    <style>
+        :root {
+            --accent: #c2410c;
+            --accent-light: #ea580c;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        .reveal {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c3e50;
+            overflow: hidden;
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--accent);
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal h1 {
+            font-size: 1.7em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h2 {
+            font-size: 1.3em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h3 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+        }
+        
+        .reveal .slides section {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 100%;
+        }
+        
+        /* Ensure content fits within viewport */
+        .reveal .slides {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .reveal .title-slide {
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .reveal code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.85em;
+        }
+        
+        .reveal pre {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+            width: 100%;
+            background-color: #272822;
+            padding: 0;
+            overflow: visible;
+            font-size: 0.5625em; /* 18px code floor (theme default is 0.55em) */
+        }
+        
+        .reveal pre code {
+            padding: 12px 15px;
+            font-size: 1em;
+            line-height: 1.2;
+            max-height: none;
+            overflow-y: auto;
+            overflow-x: auto;
+            word-wrap: normal;
+            white-space: pre;
+            display: block;
+            background-color: #272822 !important;
+            border: none;
+            color: #f8f8f2 !important;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) rgba(255,255,255,0.1);
+            visibility: visible !important;
+        }
+        
+        .reveal .two-column {
+            display: flex;
+            gap: 40px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .column {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .reveal .three-column {
+            display: flex;
+            gap: 20px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .three-column .column {
+            flex: 1;
+        }
+        
+        .reveal .highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #fab1a0 100%);
+            border-left: 4px solid var(--danger-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .success {
+            background: linear-gradient(135deg, #d4edda 0%, #a8e6cf 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .terraform-logo {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .reveal ul, .reveal ol {
+            font-size: 0.75em;
+            line-height: 1.25;
+            margin: 0.2em 0 0.2em 0.5em;
+        }
+        
+        .reveal li {
+            margin-bottom: 2px;
+        }
+
+        /* Lists nested in lists or callout boxes keep the 24px body size (no compounding) */
+        .reveal li ul, .reveal li ol,
+        .reveal .highlight ul, .reveal .highlight ol,
+        .reveal .danger ul, .reveal .danger ol,
+        .reveal .success ul, .reveal .success ol {
+            font-size: 1em;
+        }
+
+        .reveal .highlight p, .reveal .danger p, .reveal .success p {
+            margin: 0.2em 0;
+        }
+        
+        .reveal .fragment {
+            transition: all 0.3s ease;
+        }
+        
+        .reveal .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .reveal .emoji {
+            font-size: 1.2em;
+        }
+        
+        .reveal .architecture-diagram {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .command-demo {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .progress-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            z-index: 1000;
+        }
+
+        /* Enhanced Responsive Design for Better Screen Fit */
+        @media screen and (max-width: 1024px) {
+            .reveal {
+                font-size: 24px;
+            }
+            
+            .reveal .two-column,
+            .reveal .three-column {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .reveal .slides section {
+                padding: 8px;
+            }
+            
+        }
+
+        @media screen and (max-width: 768px) {
+            .reveal {
+                font-size: 22px;
+            }
+            
+            .reveal h1 {
+                font-size: 1.8em;
+            }
+            
+            .reveal h2 {
+                font-size: 1.4em;
+            }
+            
+            .reveal h3 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .slides section {
+                padding: 6px;
+            }
+            
+        }
+
+        /* Content overflow prevention */
+        .reveal section {
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+        
+        .reveal pre {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        
+        .reveal table {
+            font-size: 0.75em;
+            overflow-x: auto;
+            display: block;
+            white-space: nowrap;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .reveal table th, .reveal table td {
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            font-size: inherit;
+        }
+        
+        /* Webkit scrollbar styling */
+        .reveal pre code::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+        
+        /* Lab callout slide optimization */
+        .reveal .lab-callout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            overflow: auto;
+            padding: 10px;
+        }
+        
+        .reveal .lab-callout h1 {
+            font-size: 1.3em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h2 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h3 {
+            font-size: 0.9em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout ul {
+            font-size: 0.7em;
+            line-height: 1.2;
+            margin: 0.2em 0;
+        }
+        
+        .reveal .lab-callout li {
+            margin: 0.1em 0;
+        }
+        
+        .reveal .lab-callout > div {
+            padding: 8px;
+            max-width: 95%;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,255,255,0.1)"] {
+            padding: 12px !important;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,193,7,0.2)"] {
+            padding: 10px !important;
+        }
+        
+        .reveal .lab-callout p {
+            margin: 0.2em 0;
+            font-size: 0.9em;
+        }
+        
+        /* Enhanced responsive design for lab callouts */
+        @media screen and (max-width: 1024px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.2em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.95em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.9em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+    </style>
+
+<body>
+<div class="reveal"><div class="slides">
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 4: Skills & Tool Integration</h1><p class="subtitle">Packaging your workflows for Claude</p><p>⏱ Teaching 18 min · Lab 40 min</p></section>
+<section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Explain what Skills are and when to use them</li><li>Build a custom Skill with scripts and references</li><li>Apply tool-use and error-handling patterns</li><li>Integrate Skills with MCP, hooks, and existing workflows</li><li>Create and test a Skill for your own workflow</li></ul></section>
+<section><h2><span class="emoji">🧩</span> What Is a Skill?</h2><ul><li>A <strong>folder</strong> with a <code>SKILL.md</code> plus optional scripts, templates, and reference docs</li><li>Claude sees only the name + description at startup (cheap)</li><li>When a task matches, Claude loads the full instructions (<strong>progressive disclosure</strong>)</li><li>Scripts run via Bash — code does deterministic work, not tokens</li><li>Works across Claude Code, Claude.ai, and the API</li></ul></section>
+<section><h2><span class="emoji">🧭</span> Skill vs. CLAUDE.md vs. Slash Command vs. MCP</h2><pre><code class="language-text">CLAUDE.md      always loaded       facts &amp; conventions
+Slash command  you invoke          a saved prompt (/name)
+Skill          Claude invokes      reusable procedure + resources
+Sub-agent      isolated context    delegated, parallel work
+MCP server     external tools      APIs, databases, SaaS
+Hook           deterministic       runs on events, always</code></pre><div class="highlight">Pick the lightest mechanism that works. Need a guarantee? Use a hook, not an instruction.</div></section>
+<section><h2><span class="emoji">📁</span> Skill Anatomy</h2><pre><code class="language-text">.claude/skills/release-notes/       # project skill (shared via git)
+~/.claude/skills/release-notes/     # personal skill
+├── SKILL.md                        # required: frontmatter + instructions
+├── template.md                     # optional: output template
+└── scripts/
+    └── collect_commits.py          # optional: deterministic helper</code></pre></section>
+<section><h2><span class="emoji">📝</span> SKILL.md Example</h2><pre><code class="language-markdown">---
+name: release-notes
+description: Draft release notes from git history. Use when the user
+  asks for a changelog, release notes, or &quot;what changed since vX&quot;.
+---
+# Release Notes
+1. Run `python scripts/collect_commits.py &lt;since-tag&gt;`
+2. Group commits: Features, Fixes, Internal
+3. Fill template.md; keep each entry to one line
+4. Never invent changes not present in the commit list</code></pre><div class="success">The <strong>description</strong> is the trigger: say what it does <em>and</em> when to use it.</div></section>
+<section><h2><span class="emoji">🛠️</span> Skills for API & Tool Integrations</h2><ul><li>Wrap a team CLI or internal API: document endpoints, auth via env vars, expected output</li><li>Put fragile logic in a <strong>script</strong> with clear exit codes and JSON output</li><li>Keep secrets out of SKILL.md — read from environment</li><li>Include 2–3 worked examples of correct usage</li></ul></section>
+<section><h2><span class="emoji">🔌</span> MCP: External Tools</h2><pre><code class="language-bash">claude mcp add github -- npx -y @modelcontextprotocol/server-github
+claude mcp add --transport http docs https://example.com/mcp
+claude mcp list
+# in a session
+/mcp</code></pre><div class="highlight">MCP servers add tool definitions to context. Add what you use; remove what you don't. Treat third-party servers as untrusted code.</div></section>
+<section><h2><span class="emoji">🪝</span> Hooks: Guaranteed Behavior</h2><pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;Edit|Write&quot;,
+      &quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python -m black .&quot;}]
+    }]
+  }
+}</code></pre><ul><li>Events: PreToolUse, PostToolUse, UserPromptSubmit, Stop, SessionStart …</li><li>A non-zero exit from PreToolUse can block the action</li></ul></section>
+<section><h2><span class="emoji">🧯</span> Tool-Use & Error-Handling Patterns</h2><ul><li><strong>Fail loudly</strong>: scripts exit non-zero with a one-line reason</li><li><strong>Idempotent</strong>: safe to retry</li><li><strong>Bounded retries</strong>: tell Claude to stop after N attempts and report</li><li><strong>Structured output</strong> (JSON) so Claude parses reliably</li><li><strong>Dry-run flag</strong> for anything destructive</li><li><strong>Least privilege</strong>: allow only the commands the skill needs</li></ul></section>
+<section><h2><span class="emoji">🔄</span> Integrating into Your Workflow</h2><ul><li>Commit project skills to git — the team shares them</li><li>Headless: <code>claude -p "/release-notes since v1.2"</code> in CI</li><li>Pair with hooks for formatting and test gates</li><li>Package skills + commands + hooks as a <strong>plugin</strong> for distribution</li><li>Test skills like code: realistic prompts, check triggering and output</li></ul></section>
+<section><h2><span class="emoji">✅</span> Testing a Skill</h2><ul><li><strong>Trigger test</strong>: does a natural request load it? Does an unrelated one not?</li><li><strong>Output test</strong>: does the result match the template and rules?</li><li><strong>Failure test</strong>: bad input — does it fail clearly?</li><li>Iterate on the description first; most problems are triggering problems</li></ul></section>
+<section class="lab-callout" data-background-color="#7c3aed"><div style="text-align: center; color: white;"><h1><span class="emoji">🔬</span> Hands-On: Skills & Tool Integration</h1><h2><span class="emoji">🧩</span> Lab 4: Create and Test a Custom Skill</h2><div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 20px 0;"><h3>🎯 What You'll Do:</h3><ul style="font-size: 1.1em; line-height: 1.6;"><li>✅ Build a <code>test-report</code> skill with a helper script</li><li>✅ Check triggering with positive and negative prompts</li><li>✅ Add a PostToolUse hook that runs the tests</li><li>✅ Run the skill headless with <code>claude -p</code></li></ul></div><div style="background: rgba(255,193,7,0.2); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #ffc107;"><p style="font-size: 1.1em; margin: 10px 0 0 0;">Skill lives in sample-app/.claude/skills/</p></div></div></section>
+<section><h2><span class="emoji">✅</span> Module Recap</h2><ul><li>Skills = progressive-disclosure procedures with scripts</li><li>Use MCP for external systems, hooks for guarantees</li><li>Test triggering, output, and failure paths</li></ul><div class="success"><strong>Next:</strong> Module 5 — Checkpoints & Long-Running Tasks</div></section>
+</div></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+    <script>
+        Reveal.initialize({
+            // Display configuration optimized for all screen sizes
+            width: 1440,
+            height: 810,
+            margin: 0.03,
+
+            // Scaling — minScale lowered so dense slides fit on smaller projectors
+            minScale: 0.4,
+            maxScale: 2.0,
+            
+            // Navigation and controls
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            touch: true,
+            keyboard: true,
+            overview: true,
+            
+            // Transitions
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            
+            // Content handling
+            embedded: false,
+            autoSlide: 0,
+            loop: false,
+            shuffle: false,
+            fragments: true,
+            
+            // Plugins
+            plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ],
+            
+            // Code highlighting
+            highlight: {
+                highlightOnLoad: true,
+                theme: 'monokai'
+            }
+        });
+        
+        // Add progress indicator
+        const progressIndicator = document.createElement('div');
+        progressIndicator.className = 'progress-indicator';
+        progressIndicator.textContent = 'Module 4 / 6';
+        document.body.appendChild(progressIndicator);
+    </script>
+</body>
+</html>

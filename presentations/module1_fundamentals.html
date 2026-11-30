@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Claude Code Fundamentals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/monokai.min.css">
+    <style>
+        :root {
+            --accent: #c2410c;
+            --accent-light: #ea580c;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        .reveal {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c3e50;
+            overflow: hidden;
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--accent);
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal h1 {
+            font-size: 1.7em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h2 {
+            font-size: 1.3em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h3 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+        }
+        
+        .reveal .slides section {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 100%;
+        }
+        
+        /* Ensure content fits within viewport */
+        .reveal .slides {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .reveal .title-slide {
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .reveal code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.85em;
+        }
+        
+        .reveal pre {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+            width: 100%;
+            background-color: #272822;
+            padding: 0;
+            overflow: visible;
+            font-size: 0.5625em; /* 18px code floor (theme default is 0.55em) */
+        }
+        
+        .reveal pre code {
+            padding: 12px 15px;
+            font-size: 1em;
+            line-height: 1.2;
+            max-height: none;
+            overflow-y: auto;
+            overflow-x: auto;
+            word-wrap: normal;
+            white-space: pre;
+            display: block;
+            background-color: #272822 !important;
+            border: none;
+            color: #f8f8f2 !important;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) rgba(255,255,255,0.1);
+            visibility: visible !important;
+        }
+        
+        .reveal .two-column {
+            display: flex;
+            gap: 40px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .column {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .reveal .three-column {
+            display: flex;
+            gap: 20px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .three-column .column {
+            flex: 1;
+        }
+        
+        .reveal .highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #fab1a0 100%);
+            border-left: 4px solid var(--danger-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .success {
+            background: linear-gradient(135deg, #d4edda 0%, #a8e6cf 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .terraform-logo {
+            background: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .reveal ul, .reveal ol {
+            font-size: 0.75em;
+            line-height: 1.25;
+            margin: 0.2em 0 0.2em 0.5em;
+        }
+        
+        .reveal li {
+            margin-bottom: 2px;
+        }
+
+        /* Lists nested in lists or callout boxes keep the 24px body size (no compounding) */
+        .reveal li ul, .reveal li ol,
+        .reveal .highlight ul, .reveal .highlight ol,
+        .reveal .danger ul, .reveal .danger ol,
+        .reveal .success ul, .reveal .success ol {
+            font-size: 1em;
+        }
+
+        .reveal .highlight p, .reveal .danger p, .reveal .success p {
+            margin: 0.2em 0;
+        }
+        
+        .reveal .fragment {
+            transition: all 0.3s ease;
+        }
+        
+        .reveal .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .reveal .emoji {
+            font-size: 1.2em;
+        }
+        
+        .reveal .architecture-diagram {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .command-demo {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .progress-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            z-index: 1000;
+        }
+
+        /* Enhanced Responsive Design for Better Screen Fit */
+        @media screen and (max-width: 1024px) {
+            .reveal {
+                font-size: 24px;
+            }
+            
+            .reveal .two-column,
+            .reveal .three-column {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .reveal .slides section {
+                padding: 8px;
+            }
+            
+        }
+
+        @media screen and (max-width: 768px) {
+            .reveal {
+                font-size: 22px;
+            }
+            
+            .reveal h1 {
+                font-size: 1.8em;
+            }
+            
+            .reveal h2 {
+                font-size: 1.4em;
+            }
+            
+            .reveal h3 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .slides section {
+                padding: 6px;
+            }
+            
+        }
+
+        /* Content overflow prevention */
+        .reveal section {
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+        
+        .reveal pre {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        
+        .reveal table {
+            font-size: 0.75em;
+            overflow-x: auto;
+            display: block;
+            white-space: nowrap;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .reveal table th, .reveal table td {
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            font-size: inherit;
+        }
+        
+        /* Webkit scrollbar styling */
+        .reveal pre code::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+        
+        /* Lab callout slide optimization */
+        .reveal .lab-callout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            overflow: auto;
+            padding: 10px;
+        }
+        
+        .reveal .lab-callout h1 {
+            font-size: 1.3em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h2 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h3 {
+            font-size: 0.9em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout ul {
+            font-size: 0.7em;
+            line-height: 1.2;
+            margin: 0.2em 0;
+        }
+        
+        .reveal .lab-callout li {
+            margin: 0.1em 0;
+        }
+        
+        .reveal .lab-callout > div {
+            padding: 8px;
+            max-width: 95%;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,255,255,0.1)"] {
+            padding: 12px !important;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,193,7,0.2)"] {
+            padding: 10px !important;
+        }
+        
+        .reveal .lab-callout p {
+            margin: 0.2em 0;
+            font-size: 0.9em;
+        }
+        
+        /* Enhanced responsive design for lab callouts */
+        @media screen and (max-width: 1024px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.2em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.95em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.9em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+    </style>
+
+<body>
+<div class="reveal"><div class="slides">
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 1: Claude Code Fundamentals</h1><p class="subtitle">From first install to your first delegated task</p><p>⏱ Teaching 15 min · Lab 35 min</p></section>
+<section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Distinguish Claude Code from the Claude API and Claude.ai</li><li>Install, authenticate, and configure Claude Code</li><li>Use core commands and delegation workflow patterns</li><li>Explain how Claude Code finds and loads codebase context</li></ul></section>
+<section><h2><span class="emoji">⚖️</span> Claude Code vs. Claude API</h2><div class="two-column"><div class="column"><h3>Claude API</h3><ul><li>You build the loop, tools, and context handling</li><li>Stateless request/response</li><li>Best for embedding Claude in <em>your product</em></li><li>You pay per token, you own the infrastructure</li></ul></div><div class="column"><h3>Claude Code</h3><ul><li>Ready-made agent loop in your terminal</li><li>Built-in tools: read, edit, search, run commands</li><li>Best for <em>doing development work</em></li><li>Same models underneath; built on the Agent SDK</li></ul></div></div><div class="highlight">Rule of thumb: API = building a product with Claude. Claude Code = building <em>with</em> Claude.</div></section>
+<section><h2><span class="emoji">🔁</span> The Agentic Loop</h2><ul><li><strong>Gather context</strong> → search files, read code, run commands</li><li><strong>Take action</strong> → edit files, run tests, call tools</li><li><strong>Verify results</strong> → read output, check diffs, iterate</li><li>You can interrupt at any point (Esc) and steer</li></ul><div class="success">Verification is the key to quality: give Claude a way to check its own work (tests, linters, scripts).</div></section>
+<section><h2><span class="emoji">🧰</span> Built-in Tools</h2><div class="two-column"><div class="column"><ul><li><strong>Read / Glob / Grep</strong> — explore code</li><li><strong>Edit / Write</strong> — change files</li><li><strong>Bash</strong> — run any shell command</li><li><strong>WebFetch / WebSearch</strong> — external info</li></ul></div><div class="column"><ul><li><strong>Task / Agent</strong> — launch sub-agents</li><li><strong>TodoWrite</strong> — track steps</li><li><strong>MCP tools</strong> — extend with servers</li><li><strong>Skills</strong> — packaged know-how</li></ul></div></div><div class="highlight">Every tool use is gated by the <strong>permission system</strong>. Read-only actions are generally allowed; edits and commands ask first.</div></section>
+<section><h2><span class="emoji">📦</span> Installing & Authenticating</h2><pre><code class="language-bash"># macOS / Linux / WSL
+curl -fsSL https://claude.ai/install.sh | bash
+
+# or via npm (Node 22+)
+npm install -g @anthropic-ai/claude-code   # needs Node 22+, no sudo
+
+claude --version
+cd my-project
+claude            # first run opens browser login</code></pre><div class="highlight">Auth options: Claude subscription (Pro/Max/Team/Enterprise), Anthropic Console API key, or Bedrock / Vertex AI. Check your installed version's docs for current details.</div></section>
+<section><h2><span class="emoji">⚙️</span> Configuration Layers</h2><div class="two-column"><div class="column"><pre><code class="language-text">~/.claude/settings.json          # user, all projects
+.claude/settings.json            # project, shared (commit)
+.claude/settings.local.json      # project, personal (gitignore)
+CLAUDE.md                        # project memory
+~/.claude/CLAUDE.md              # personal memory</code></pre></div><div class="column"><ul><li>Narrower scope overrides broader</li><li>Settings: permissions, env, model, hooks</li><li>CLAUDE.md: instructions Claude reads every session</li><li>Enterprise <em>managed</em> settings override all</li></ul></div></div></section>
+<section><h2><span class="emoji">📝</span> CLAUDE.md: Project Memory</h2><pre><code class="language-markdown"># Project: Orders Service
+## Commands
+- Test: python -m unittest discover -s orders/tests -t .
+- Run:  python -m orders.main
+## Conventions
+- Python 3.9, stdlib only, type hints on new code
+- Never edit data/ files by hand
+## Gotchas
+- pricing.apply_discount expects percent as 0-100</code></pre><div class="success">Run <code>/init</code> to generate a starter CLAUDE.md, then <strong>prune it</strong>. Short and specific beats long and generic.</div></section>
+<section><h2><span class="emoji">⌨️</span> Core Commands</h2><div class="two-column"><div class="column"><pre><code class="language-text">/help        list commands
+/init        create CLAUDE.md
+/clear       wipe conversation
+/compact     summarize history
+/context     show context usage
+/usage       tokens &amp; spend (/cost alias)
+/model       switch model</code></pre></div><div class="column"><pre><code class="language-text">/permissions manage tool access
+/agents      sub-agents (or edit .claude/agents/)
+/mcp         MCP server status
+/rewind      restore a checkpoint
+/resume      reopen a session
+/memory      edit CLAUDE.md files
+/exit        quit</code></pre></div></div></section>
+<section><h2><span class="emoji">🎛️</span> Input Shortcuts</h2><ul><li><code>@path/file.py</code> — attach a file or directory to the prompt</li><li><code>!command</code> — run a shell command, output joins the context</li><li><code>/memory</code> — edit memory files (or just ask Claude to remember something)</li><li><code>Shift+Tab</code> — cycle permission modes (default → auto-accept edits → plan)</li><li><code>Esc</code> — stop · <code>Esc Esc</code> (empty prompt) or <code>/rewind</code> — rewind menu</li><li><code>claude -c</code> continue last session · <code>claude -r</code> pick one</li></ul></section>
+<section><h2><span class="emoji">🗺️</span> Plan Mode</h2><ul><li>Read-only: Claude explores and proposes a plan, changes nothing</li><li>Start with <code>claude --permission-mode plan</code> or Shift+Tab</li><li>Review the plan, edit it, then approve to execute</li></ul><div class="success">Use plan mode when the task is ambiguous, touches many files, or is risky. Skip it when you could describe the diff in one sentence.</div></section>
+<section><h2><span class="emoji">📬</span> Delegation Workflow Pattern</h2><ul><li><strong>1. Explore</strong> — ask Claude to read and explain relevant code</li><li><strong>2. Plan</strong> — ask for an approach; challenge it</li><li><strong>3. Implement</strong> — in small, verifiable steps</li><li><strong>4. Verify</strong> — tests, diff review, run the code</li><li><strong>5. Commit</strong> — small commits, Claude can write the message</li></ul><div class="highlight">Treat Claude like a capable colleague with no memory of yesterday: give goals, constraints, and a definition of done.</div></section>
+<section><h2><span class="emoji">🔍</span> How Claude Finds Your Code</h2><ul><li>No pre-built index: Claude searches on demand with Glob and Grep, like you would</li><li>It reads only what it needs — files enter the context window when read</li><li>CLAUDE.md files load at session start (and nested ones when relevant)</li><li>Everything it reads costs tokens — which leads to Module 2</li></ul></section>
+<section><h2><span class="emoji">🔐</span> Permissions in Practice</h2><pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(python -m unittest:*)&quot;, &quot;Bash(git diff:*)&quot;],
+    &quot;deny&quot;:  [&quot;Read(./.env)&quot;, &quot;Bash(rm -rf:*)&quot;]
+  }
+}</code></pre><div class="danger">Avoid <code>--dangerously-skip-permissions</code> outside disposable sandboxes.</div></section>
+<section class="lab-callout" data-background-color="#c2410c"><div style="text-align: center; color: white;"><h1><span class="emoji">🔬</span> Hands-On: Claude Code Fundamentals</h1><h2><span class="emoji">🚀</span> Lab 1: Install, First Task, and Context Handling</h2><div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 20px 0;"><h3>🎯 What You'll Do:</h3><ul style="font-size: 1.1em; line-height: 1.6;"><li>✅ Install and authenticate Claude Code</li><li>✅ Generate and trim a CLAUDE.md for the sample app</li><li>✅ Delegate a first task using explore → plan → implement</li><li>✅ Inspect context with <code>/context</code> and <code>/cost</code></li></ul></div><div style="background: rgba(255,193,7,0.2); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #ffc107;"><p style="font-size: 1.1em; margin: 10px 0 0 0;">Sample app: sample-app/ (Legacy Orders)</p></div></div></section>
+<section><h2><span class="emoji">✅</span> Module Recap</h2><ul><li>Claude Code = agent loop + tools + permissions in your terminal</li><li>CLAUDE.md and settings carry durable instructions</li><li>Plan mode and verification make delegation reliable</li></ul><div class="success"><strong>Next:</strong> Module 2 — Context Management & Prompt Engineering</div></section>
+</div></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+    <script>
+        Reveal.initialize({
+            // Display configuration optimized for all screen sizes
+            width: 1440,
+            height: 810,
+            margin: 0.03,
+
+            // Scaling — minScale lowered so dense slides fit on smaller projectors
+            minScale: 0.4,
+            maxScale: 2.0,
+            
+            // Navigation and controls
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            touch: true,
+            keyboard: true,
+            overview: true,
+            
+            // Transitions
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            
+            // Content handling
+            embedded: false,
+            autoSlide: 0,
+            loop: false,
+            shuffle: false,
+            fragments: true,
+            
+            // Plugins
+            plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ],
+            
+            // Code highlighting
+            highlight: {
+                highlightOnLoad: true,
+                theme: 'monokai'
+            }
+        });
+        
+        // Add progress indicator
+        const progressIndicator = document.createElement('div');
+        progressIndicator.className = 'progress-indicator';
+        progressIndicator.textContent = 'Module 1 / 6';
+        document.body.appendChild(progressIndicator);
+    </script>
+</body>
+</html>
