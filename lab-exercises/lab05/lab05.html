@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lab 5: Multi-Step Task with Checkpoint Recovery</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.55;color:#1f2937}
+h1{color:#c2410c;border-bottom:3px solid #c2410c;padding-bottom:.2em}h2{color:#c2410c;margin-top:1.6em}h3{color:#374151}
+pre{background:#272822;color:#f8f8f2;padding:12px 15px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:.92em}
+blockquote{background:#fff7ed;border-left:4px solid #c2410c;margin:1em 0;padding:.4em 1em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #d1d5db;padding:6px 10px}th{background:#fff7ed}
+li.task-list-item,ul.task-list{list-style:none}
+@media print{body{max-width:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Lab 5: Multi-Step Task with Checkpoint Recovery</h1>
+</header>
+<h1 id="lab-5-multi-step-task-with-checkpoint-recovery">Lab 5:
+Multi-Step Task with Checkpoint Recovery</h1>
+<p><strong>Duration:</strong> 35 minutes | <strong>Difficulty:</strong>
+Advanced | <strong>Module:</strong> 5</p>
+<h2 id="objectives">Objectives</h2>
+<p>Run a long task driven by a progress file; recover from a derailment
+with <code>/rewind</code> and git; resume after <code>/clear</code>.</p>
+<h2 id="setup">Setup</h2>
+<p>Lab 3 repo with tests passing (<code>~/orders3</code>). Create a
+branch: <code>git switch -c migrate</code>.</p>
+<h2 id="exercise-51-progress-file">Exercise 5.1: Progress file</h2>
+<p>Create <code>PROGRESS.md</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Goal</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Migrate orders/ to Decimal-based money with no behavior change beyond rounding to cents.</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu"># Steps</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 1. Characterization tests for pricing (current rounded outputs)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 2. Introduce orders/money.py with helper to_decimal()/quantize()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 3. Convert pricing.py to Decimal</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 4. Convert report.py and main.py; update tests</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Done</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu"># Gotchas</span></span></code></pre></div>
+<p>Add to CLAUDE.md:
+<code>Read PROGRESS.md first. After each step: run tests, commit, tick the box, add notes.</code></p>
+<h2 id="exercise-52-run-steps-12">Exercise 5.2: Run steps 1–2</h2>
+<pre><code>Do step 1 only. Run tests, commit, update PROGRESS.md. Then stop.</code></pre>
+<p>Then step 2 the same way.</p>
+<h2 id="exercise-53-derail-and-rewind">Exercise 5.3: Derail and
+rewind</h2>
+<ol type="1">
+<li>Prompt:
+<code>Do step 3, but also rewrite every module to use dataclasses and rename all functions.</code>
+Let it make edits.</li>
+<li>Press <code>Esc Esc</code> → choose the prompt before the derailment
+→ <strong>Restore code and conversation</strong>.</li>
+<li>Check <code>git status</code> and the tests.</li>
+<li>Re-prompt: <code>Do step 3 only. Don&#39;t rename anything.</code></li>
+<li>Now delete a file Claude has not edited using a shell command
+(<code>!rm orders/report.py</code>) and try <code>/rewind</code>. Does
+it restore? Recover with <code>git restore orders/report.py</code>. What
+does this tell you about checkpoint limits?</li>
+</ol>
+<h2 id="exercise-54-context-reset-and-resume">Exercise 5.4: Context
+reset and resume</h2>
+<ol type="1">
+<li>Update PROGRESS.md, commit, run <code>/clear</code>.</li>
+<li>Prompt: <code>Continue from PROGRESS.md.</code> Verify Claude picks
+up at step 4 with no other help.</li>
+</ol>
+<h2 id="exercise-55-optional-headless-step-with-constraints">Exercise
+5.5 (optional): Headless step with constraints</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">-p</span> <span class="st">&quot;Do any remaining step in PROGRESS.md, run tests, commit, update the file&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--allowedTools</span> <span class="st">&quot;Edit&quot;</span> <span class="st">&quot;Bash(python -m unittest:*)&quot;</span> <span class="st">&quot;Bash(git add:*)&quot;</span> <span class="st">&quot;Bash(git commit:*)&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--max-turns</span> 20</span></code></pre></div>
+<h2 id="verification">Verification</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>4 steps ticked, each with its own
+commit</label></li>
+<li><label><input type="checkbox"></input><code>git log --oneline</code> shows
+the sequence</label></li>
+<li><label><input type="checkbox"></input>You recovered once with
+<code>/rewind</code> and once with git</label></li>
+<li><label><input type="checkbox"></input>Tests pass</label></li>
+</ul>
+<h2 id="discussion">Discussion</h2>
+<p>Where would you put checkpoints (commits) if each step took 2
+hours?</p>
+</body>
+</html>

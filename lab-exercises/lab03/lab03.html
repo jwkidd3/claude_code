@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lab 3: Legacy Orders — Document, Fix, Test, Review, Refactor</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.55;color:#1f2937}
+h1{color:#c2410c;border-bottom:3px solid #c2410c;padding-bottom:.2em}h2{color:#c2410c;margin-top:1.6em}h3{color:#374151}
+pre{background:#272822;color:#f8f8f2;padding:12px 15px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:.92em}
+blockquote{background:#fff7ed;border-left:4px solid #c2410c;margin:1em 0;padding:.4em 1em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #d1d5db;padding:6px 10px}th{background:#fff7ed}
+li.task-list-item,ul.task-list{list-style:none}
+@media print{body{max-width:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Lab 3: Legacy Orders — Document, Fix, Test, Review,
+Refactor</h1>
+</header>
+<h1 id="lab-3-legacy-orders--document-fix-test-review-refactor">Lab 3:
+Legacy Orders — Document, Fix, Test, Review, Refactor</h1>
+<p><strong>Duration:</strong> 55 minutes | <strong>Difficulty:</strong>
+Intermediate | <strong>Module:</strong> 3</p>
+<h2 id="objectives">Objectives</h2>
+<p>Apply Claude Code to a legacy codebase: documentation, bug fixing,
+test generation, review, refactoring.</p>
+<h2 id="setup">Setup</h2>
+<p>Fresh copy of <code>sample-app/</code> (no filler):
+<code>cp -r sample-app ~/orders3 &amp;&amp; cd ~/orders3 &amp;&amp; git init &amp;&amp; git add -A &amp;&amp; git commit -m baseline</code></p>
+<h2 id="exercise-31-document-8-min">Exercise 3.1: Document (8 min)</h2>
+<pre><code>Read orders/ and write docs/ARCHITECTURE.md: purpose of each module, public
+functions with units, and a &quot;Suspected issues&quot; list. Do not modify source.</code></pre>
+<p>Review the suspected issues. There are <strong>six</strong> seeded
+bugs. How many did Claude find?</p>
+<h2 id="exercise-32-bug-fix-with-failing-test-first-12-min">Exercise
+3.2: Bug fix with failing test first (12 min)</h2>
+<p>Bug: <code>order_total([{&quot;price&quot;:10,&quot;qty&quot;:1}], discount=10)</code>
+returns a negative number.</p>
+<pre><code>1. Write a failing unittest in orders/tests/test_pricing.py with the expected value
+   (10 * 0.90 * 1.0825 = 9.74 rounded).
+2. Run it and show me it fails for the right reason.
+3. Explain root cause, make the smallest fix, rerun.</code></pre>
+<p>Commit.</p>
+<h2 id="exercise-33-remaining-bugs-15-min-bug-5-is-optional">Exercise
+3.3: Remaining bugs (15 min; bug 5 is optional)</h2>
+<p>Repeat the loop (test → fail → fix → commit) for each:</p>
+<ol type="1">
+<li><code>store.add_order</code> — mutable default <code>db=[]</code>
+shared state</li>
+<li><code>store.list_orders</code> — page 1 starts at index 9 instead of
+0</li>
+<li><code>report.summary</code> — ZeroDivisionError on empty list</li>
+<li><code>inventory.reserve</code> — partial reservation: if the 2nd
+item is out of stock, the 1st stays decremented</li>
+<li><code>pricing.order_total</code> — float totals; round to 2 decimals
+consistently</li>
+</ol>
+<p>Hint: ask Claude to <em>look for</em> the bug in each file before
+telling it the answer, then compare.</p>
+<h2 id="exercise-34-review-in-a-fresh-session-10-min">Exercise 3.4:
+Review in a fresh session (10 min)</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="op">&lt;</span>baseline-commit<span class="op">&gt;</span> <span class="kw">|</span> <span class="ex">claude</span> <span class="at">-p</span> <span class="st">&quot;Review for bugs, missing tests, and risks. Rank by severity with file:line.&quot;</span></span></code></pre></div>
+<p>Address any valid findings.</p>
+<h2 id="exercise-35-refactor-safely-10-min">Exercise 3.5: Refactor
+safely (10 min)</h2>
+<p>Ask Claude to extract an <code>OrderStore</code> class replacing the
+module-level database. Rule: no behavior change; all tests stay green.
+Commit separately from bug fixes.</p>
+<h2 id="verification">Verification</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><code>python -m unittest discover -s orders/tests -t .</code>
+passes</label></li>
+<li><label><input type="checkbox"></input>At least one test per bug, each
+written to fail before the fix</label></li>
+<li><label><input type="checkbox"></input>Bug fixes and the refactor are in
+separate commits</label></li>
+<li><label><input type="checkbox"></input>docs/ARCHITECTURE.md
+exists</label></li>
+</ul>
+<h2 id="discussion">Discussion</h2>
+<p>Did any generated test pass before the fix? What does that tell you
+about it?</p>
+</body>
+</html>

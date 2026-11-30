@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lab 1: Install, First Task, and Context Handling</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.55;color:#1f2937}
+h1{color:#c2410c;border-bottom:3px solid #c2410c;padding-bottom:.2em}h2{color:#c2410c;margin-top:1.6em}h3{color:#374151}
+pre{background:#272822;color:#f8f8f2;padding:12px 15px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:.92em}
+blockquote{background:#fff7ed;border-left:4px solid #c2410c;margin:1em 0;padding:.4em 1em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #d1d5db;padding:6px 10px}th{background:#fff7ed}
+li.task-list-item,ul.task-list{list-style:none}
+@media print{body{max-width:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Lab 1: Install, First Task, and Context Handling</h1>
+</header>
+<h1 id="lab-1-install-first-task-and-context-handling">Lab 1: Install,
+First Task, and Context Handling</h1>
+<p><strong>Duration:</strong> 35 minutes | <strong>Difficulty:</strong>
+Introductory | <strong>Module:</strong> 1</p>
+<h2 id="objectives">Objectives</h2>
+<ul>
+<li>Install and authenticate Claude Code</li>
+<li>Create a trimmed CLAUDE.md</li>
+<li>Delegate a first task with explore → plan → implement</li>
+<li>Inspect context usage</li>
+</ul>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Python 3.9+, Git (Node 22+ only if you install via npm). Windows:
+WSL or Git for Windows</li>
+<li>A Claude subscription or Console API key</li>
+<li>This course&#39;s <code>sample-app/</code> copied to your workspace:
+<code>cp -r sample-app ~/orders &amp;&amp; cd ~/orders &amp;&amp; git init &amp;&amp; git add -A &amp;&amp; git commit -m &quot;baseline&quot;</code></li>
+</ul>
+<h2 id="exercise-11-install-and-authenticate">Exercise 1.1: Install and
+Authenticate</h2>
+<p>Pick the line for your OS:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS / Linux / WSL</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows PowerShell</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">irm</span> https://claude.ai/install.ps1 <span class="kw">|</span> <span class="ex">iex</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows (WinGet)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">winget</span> install Anthropic.ClaudeCode</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Any OS with Node 22+</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> @anthropic-ai/claude-code</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--version</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/orders <span class="kw">&amp;&amp;</span> <span class="ex">claude</span></span></code></pre></div>
+<blockquote>
+<p><strong>Windows:</strong> the labs use bash-style commands
+(<code>cp -r</code>, <code>for</code> loops, <code>!rm</code>, pipes to
+<code>tail</code>). Use <strong>WSL</strong> or install <strong>Git for
+Windows</strong> (Git Bash). Without Git for Windows, Claude Code uses
+PowerShell instead, and those commands need translating. Complete the
+login. Run <code>/status</code> and note the model and account.</p>
+</blockquote>
+<h2 id="exercise-12-create-claudemd">Exercise 1.2: Create CLAUDE.md</h2>
+<ol type="1">
+<li>Run <code>/init</code>.</li>
+<li>Open the generated <code>CLAUDE.md</code>. Delete anything generic
+or obvious; keep the run command, test command, and layout.</li>
+<li>Add one line under <strong>Gotchas</strong>:
+<code>pricing.apply_discount takes percent as 0-100</code>.</li>
+</ol>
+<h2 id="exercise-13-first-task-explore--plan--implement">Exercise 1.3:
+First Task (Explore → Plan → Implement)</h2>
+<ol type="1">
+<li><strong>Explore:</strong>
+<code>Explain how place() in orders/main.py processes an order. Don&#39;t edit anything.</code></li>
+<li>Press <code>Shift+Tab</code> until you reach <strong>plan
+mode</strong>. Prompt:
+<code>Plan how to make report.summary safe for an empty order list.</code></li>
+<li>Review the plan, approve it, and let Claude implement.</li>
+<li>Run <code>python -m orders.main</code> and
+<code>git diff</code>.</li>
+</ol>
+<h2 id="exercise-14-inspect-context">Exercise 1.4: Inspect Context</h2>
+<ol type="1">
+<li>Run <code>/context</code>. Record the totals for: system, tools,
+CLAUDE.md, messages.</li>
+<li>Run <code>/usage</code> (<code>/cost</code> is an alias).</li>
+<li>Run <code>/clear</code>, then <code>/context</code> again. What
+changed?</li>
+</ol>
+<h2 id="verification">Verification</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><code>claude --version</code>
+works</label></li>
+<li><label><input type="checkbox"></input>CLAUDE.md exists and is under ~30
+lines</label></li>
+<li><label><input type="checkbox"></input><code>report.summary([])</code> no
+longer raises ZeroDivisionError</label></li>
+<li><label><input type="checkbox"></input>You can explain what each
+<code>/context</code> category means</label></li>
+</ul>
+<h2 id="discussion">Discussion</h2>
+<p>What would you put in CLAUDE.md that Claude could not discover by
+itself?</p>
+</body>
+</html>

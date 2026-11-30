@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lab 6: Design and Implement a Multi-Agent Workflow</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.55;color:#1f2937}
+h1{color:#c2410c;border-bottom:3px solid #c2410c;padding-bottom:.2em}h2{color:#c2410c;margin-top:1.6em}h3{color:#374151}
+pre{background:#272822;color:#f8f8f2;padding:12px 15px;border-radius:8px;overflow-x:auto}pre code{background:none;color:inherit}
+code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:.92em}
+blockquote{background:#fff7ed;border-left:4px solid #c2410c;margin:1em 0;padding:.4em 1em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #d1d5db;padding:6px 10px}th{background:#fff7ed}
+li.task-list-item,ul.task-list{list-style:none}
+@media print{body{max-width:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Lab 6: Design and Implement a Multi-Agent
+Workflow</h1>
+</header>
+<h1 id="lab-6-design-and-implement-a-multi-agent-workflow">Lab 6: Design
+and Implement a Multi-Agent Workflow</h1>
+<p><strong>Duration:</strong> 35 minutes | <strong>Difficulty:</strong>
+Advanced | <strong>Module:</strong> 6</p>
+<h2 id="objectives">Objectives</h2>
+<p>Build a planner → executor → reviewer workflow with sub-agents and
+shared state files.</p>
+<h2 id="setup">Setup</h2>
+<p>Fresh copy of <code>sample-app/</code>:
+<code>cp -r sample-app ~/orders6 &amp;&amp; cd ~/orders6 &amp;&amp; git init &amp;&amp; git add -A &amp;&amp; git commit -m baseline</code>
+Task for the workflow: <em>add input validation to <code>place()</code>
+(non-empty items, qty &gt; 0, price &gt;= 0) with tests.</em></p>
+<h2 id="exercise-61-define-sub-agents">Exercise 6.1: Define
+sub-agents</h2>
+<p>Create <code>.claude/agents/planner.md</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> planner</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Reads code and writes an implementation plan. Use before multi-file changes.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">tools:</span><span class="co"> Read, Grep, Glob, Write</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Explore the code. Write plan.md: numbered steps, files to touch, test strategy, risks.</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Do not edit source files.</span></code></pre></div>
+<p>Create <code>.claude/agents/executor.md</code> (tools: Read, Edit,
+Write, Bash, Grep, Glob): implements <strong>one</strong> plan step,
+runs tests, appends results to <code>findings.md</code>. Create
+<code>.claude/agents/reviewer.md</code> (tools: Read, Grep, Glob, Bash):
+reviews <code>git diff</code> against <code>plan.md</code>, writes
+severity-ranked findings to <code>review.md</code>. Never edits source.
+Verify they load (ask Claude to list its sub-agents, or run
+<code>/agents</code>).</p>
+<h2 id="exercise-62-run-the-pipeline">Exercise 6.2: Run the
+pipeline</h2>
+<p>In the main session (orchestrator):</p>
+<pre><code>Use the planner sub-agent for the validation task. Show me plan.md.</code></pre>
+<p>Review and edit the plan. Then:</p>
+<pre><code>For each step in plan.md, use the executor sub-agent one at a time. Commit after each green step.
+Then use the reviewer sub-agent on the full diff.</code></pre>
+<h2 id="exercise-63-handle-review-findings">Exercise 6.3: Handle review
+findings</h2>
+<p>Read <code>review.md</code>. Fix valid issues (via executor or
+directly). Note any finding that was wrong.</p>
+<h2 id="exercise-64-optional-parallel-fan-out">Exercise 6.4 (optional):
+Parallel fan-out</h2>
+<pre><code>In parallel, use three sub-agents (Agent tool) to summarize
+pricing.py, inventory.py, and store.py in 5 bullets each.</code></pre>
+<p>Observe: how much of the main context did they consume vs. reading
+the files directly?</p>
+<h2 id="exercise-65-optional-measure-cost">Exercise 6.5 (optional):
+Measure cost</h2>
+<p>Run the same validation task in one plain session
+(<code>git switch</code> to a new branch from baseline). Compare
+<code>/usage</code> for both runs.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Tokens/Cost</th>
+<th>Quality notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multi-agent</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Single session</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification">Verification</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>plan.md, findings.md, review.md
+exist and are meaningful</label></li>
+<li><label><input type="checkbox"></input>Tests pass; validation covers the
+three rules</label></li>
+<li><label><input type="checkbox"></input>Reviewer had read-only source
+access</label></li>
+<li><label><input type="checkbox"></input>(Optional) Cost comparison filled
+in</label></li>
+</ul>
+<h2 id="discussion">Discussion</h2>
+<p>For this task size, did sub-agents pay off? What task size would
+change your answer?</p>
+</body>
+</html>
