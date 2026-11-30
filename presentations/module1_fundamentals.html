@@ -421,6 +421,11 @@
 <section><h2><span class="emoji">📦</span> Installing & Authenticating</h2><pre><code class="language-bash"># macOS / Linux / WSL
 curl -fsSL https://claude.ai/install.sh | bash
 
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+# Windows WinGet
+winget install Anthropic.ClaudeCode
+
 # or via npm (Node 22+)
 npm install -g @anthropic-ai/claude-code   # needs Node 22+, no sudo
 

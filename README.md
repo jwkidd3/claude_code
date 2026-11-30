@@ -27,7 +27,7 @@ claude_code/
 ```
 
 ## Prerequisites
-Python/JS experience, CLI + Git, prior Claude API or Claude.ai use, Claude Code access (subscription or API key), Node 22+ (or native installer), Python 3.9+.
+Python/JS experience, CLI + Git, prior Claude API or Claude.ai use, Claude Code access (subscription or API key), Node 22+ only if installing via npm (native installers need no Node); on Windows use WSL or Git for Windows, Python 3.9+.
 
 ## Learning Objectives
 Configure Claude Code · optimize context for 50K+ token codebases · apply it to legacy code and bug fixing · create custom Skills · use Checkpoints for long-running tasks · orchestrate multi-agent patterns.

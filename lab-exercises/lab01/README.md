@@ -8,16 +8,27 @@
 - Inspect context usage
 
 ## Prerequisites
-- Node 22+ (npm install) or the native installer, Python 3.9+, Git
+- Python 3.9+, Git (Node 22+ only if you install via npm). Windows: WSL or Git for Windows
 - A Claude subscription or Console API key
 - This course's `sample-app/` copied to your workspace: `cp -r sample-app ~/orders && cd ~/orders && git init && git add -A && git commit -m "baseline"`
 
 ## Exercise 1.1: Install and Authenticate
+Pick the line for your OS:
 ```bash
-npm install -g @anthropic-ai/claude-code    # or: curl -fsSL https://claude.ai/install.sh | bash
+# macOS / Linux / WSL
+curl -fsSL https://claude.ai/install.sh | bash
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+# Windows (WinGet)
+winget install Anthropic.ClaudeCode
+# Any OS with Node 22+
+npm install -g @anthropic-ai/claude-code
+```
+```bash
 claude --version
 cd ~/orders && claude
 ```
+> **Windows:** the labs use bash-style commands (`cp -r`, `for` loops, `!rm`, pipes to `tail`). Use **WSL** or install **Git for Windows** (Git Bash). Without Git for Windows, Claude Code uses PowerShell instead, and those commands need translating.
 Complete the login. Run `/status` and note the model and account.
 
 ## Exercise 1.2: Create CLAUDE.md
