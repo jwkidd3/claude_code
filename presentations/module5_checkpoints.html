@@ -422,7 +422,7 @@
 
 <body>
 <div class="reveal"><div class="slides">
-<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 5: Checkpoints & Long-Running Tasks</h1><p class="subtitle">State, recovery, and cost control</p><p>⏱ Teaching 12 min · Lab 35 min</p></section>
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 5: Checkpoints & Long-Running Tasks</h1><p class="subtitle">State, recovery, and cost control</p></section>
 <section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Explain how checkpoints enable state management and resumability</li><li>Design reliable long-running agent workflows</li><li>Place checkpoints strategically to control cost</li><li>Build a multi-step task with checkpoint recovery</li></ul></section>
 <section><h2><span class="emoji">📍</span> Checkpoints in Claude Code</h2><ul><li>Claude snapshots file state <strong>before each edit</strong> it makes</li><li>Every prompt creates a restore point</li><li>Open with <code>/rewind</code> (or <code>Esc Esc</code> on an empty prompt)</li><li>Restore <strong>code</strong>, <strong>conversation</strong>, or <strong>both</strong></li><li>Persist across <code>--resume</code> of a session</li></ul><div class="danger">Limits: a file changed <em>only</em> by a Bash command (rm, mv, scripts) or outside Claude is <strong>not</strong> tracked. Checkpoints complement git, they don't replace it.</div></section>
 <section><h2><span class="emoji">🧱</span> Three Layers of State</h2><pre><code class="language-text">Layer 1  Session checkpoints   /rewind        fast undo, local

@@ -422,7 +422,7 @@
 
 <body>
 <div class="reveal"><div class="slides">
-<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 2: Context Management & Prompt Engineering</h1><p class="subtitle">Doing more with a finite window</p><p>⏱ Teaching 15 min · Lab 30 min</p></section>
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 2: Context Management & Prompt Engineering</h1><p class="subtitle">Doing more with a finite window</p></section>
 <section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Describe the practical limits of a 200K-token context window</li><li>Apply token-optimization techniques</li><li>Manage large codebases without flooding context</li><li>Write effective prompts for code tasks</li><li>Measure token usage before and after optimizing</li></ul></section>
 <section><h2><span class="emoji">🪟</span> The Context Window</h2><div class="two-column"><div class="column"><ul><li>Holds everything: system prompt, tools, CLAUDE.md, conversation, file reads, command output</li><li>Typical window: <strong>200K tokens</strong> (some models/plans offer larger)</li><li>≈ 3–4 characters per token; 50K tokens ≈ 150–200KB of code</li></ul></div><div class="column"><ul><li>Window fills → auto-compaction summarizes history</li><li>Quality degrades <em>before</em> the limit: more noise, lost detail</li><li>Context is a budget — spend it deliberately</li></ul></div></div></section>
 <section><h2><span class="emoji">📊</span> Where Tokens Go</h2><pre><code class="language-text">Typical session at /context:

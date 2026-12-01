@@ -422,7 +422,7 @@
 
 <body>
 <div class="reveal"><div class="slides">
-<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 6: Multi-Agent Orchestration Patterns</h1><p class="subtitle">Sub-agents, delegation, and shared state</p><p>⏱ Teaching 20 min · Lab 35 min</p></section>
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 6: Multi-Agent Orchestration Patterns</h1><p class="subtitle">Sub-agents, delegation, and shared state</p></section>
 <section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Decide when sub-agents are worth using</li><li>Apply planner-executor and hierarchical delegation patterns</li><li>Manage state and context between agents</li><li>Design and implement a multi-agent workflow</li></ul></section>
 <section><h2><span class="emoji">🤝</span> What Are Sub-Agents?</h2><ul><li>Specialized assistants with their <strong>own context window</strong>, system prompt, and tool set</li><li>Main agent delegates; the sub-agent works and returns <strong>only a summary</strong></li><li>Defined as markdown files with frontmatter</li><li>Keep them in <code>.claude/agents/</code> (ask Claude or use <code>/agents</code>); Claude picks one based on <code>description</code></li></ul></section>
 <section><h2><span class="emoji">📁</span> Defining a Sub-Agent</h2><pre><code class="language-markdown"># .claude/agents/code-reviewer.md

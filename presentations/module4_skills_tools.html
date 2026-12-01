@@ -422,7 +422,7 @@
 
 <body>
 <div class="reveal"><div class="slides">
-<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 4: Skills & Tool Integration</h1><p class="subtitle">Packaging your workflows for Claude</p><p>⏱ Teaching 18 min · Lab 40 min</p></section>
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 4: Skills & Tool Integration</h1><p class="subtitle">Packaging your workflows for Claude</p></section>
 <section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Explain what Skills are and when to use them</li><li>Build a custom Skill with scripts and references</li><li>Apply tool-use and error-handling patterns</li><li>Integrate Skills with MCP, hooks, and existing workflows</li><li>Create and test a Skill for your own workflow</li></ul></section>
 <section><h2><span class="emoji">🧩</span> What Is a Skill?</h2><ul><li>A <strong>folder</strong> with a <code>SKILL.md</code> plus optional scripts, templates, and reference docs</li><li>Claude sees only the name + description at startup (cheap)</li><li>When a task matches, Claude loads the full instructions (<strong>progressive disclosure</strong>)</li><li>Scripts run via Bash — code does deterministic work, not tokens</li><li>Works across Claude Code, Claude.ai, and the API</li></ul></section>
 <section><h2><span class="emoji">🧭</span> Skill vs. CLAUDE.md vs. Slash Command vs. MCP</h2><pre><code class="language-text">CLAUDE.md      always loaded       facts &amp; conventions

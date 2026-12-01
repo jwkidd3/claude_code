@@ -422,7 +422,7 @@
 
 <body>
 <div class="reveal"><div class="slides">
-<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 3: Claude Code for SDLC Use Cases</h1><p class="subtitle">Legacy code, bug fixing, tests, review, and refactoring</p><p>⏱ Teaching 20 min · Lab 55 min</p></section>
+<section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 3: Claude Code for SDLC Use Cases</h1><p class="subtitle">Legacy code, bug fixing, tests, review, and refactoring</p></section>
 <section><h2><span class="emoji">🎯</span> Learning Objectives</h2><ul><li>Analyze and document legacy code</li><li>Run a bug-fix workflow from diagnosis to test</li><li>Generate tests that actually catch regressions</li><li>Use Claude Code for review and refactoring</li><li>Apply all four to a real legacy scenario</li></ul></section>
 <section><h2><span class="emoji">🏚️</span> Legacy Code Analysis</h2><ul><li>Start with <strong>questions</strong>, not edits: “Explain how an order flows from <code>place()</code> to storage”</li><li>Ask for diagrams in text (Mermaid) of call flow and data flow</li><li>Have Claude list <strong>risks</strong>: global state, mutable defaults, missing validation</li><li>Ask what it is <em>unsure</em> about — those are your investigation targets</li></ul><div class="highlight">Claude reads code; it does not know business intent. Confirm assumptions with a human.</div></section>
 <section><h2><span class="emoji">📚</span> Documentation Generation</h2><pre><code class="language-text">&gt; Read orders/ and write docs/ARCHITECTURE.md:
