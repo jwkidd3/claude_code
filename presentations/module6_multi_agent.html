@@ -420,6 +420,16 @@
         }
     </style>
 
+<style id="larger-text">
+.reveal h1{font-size:2em}.reveal h2{font-size:1.6em}.reveal h3{font-size:1.2em}
+.reveal ul,.reveal ol{font-size:1em;line-height:1.4}
+.reveal li{margin-bottom:8px}
+.reveal .highlight,.reveal .danger,.reveal .success{font-size:0.95em;line-height:1.35;padding:10px 14px;margin:12px 0}
+.reveal pre{font-size:0.75em}
+.reveal pre code{line-height:1.3}
+.reveal .lab-callout h1{font-size:1.6em}.reveal .lab-callout h2{font-size:1.25em}.reveal .lab-callout h3{font-size:1.1em}
+</style>
+
 <body>
 <div class="reveal"><div class="slides">
 <section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 6: Multi-Agent Orchestration Patterns</h1><p class="subtitle">Sub-agents, delegation, and shared state</p></section>
@@ -452,7 +462,7 @@ Never edit files.</code></pre></section>
 <section><h2><span class="emoji">🔀</span> Other Useful Patterns</h2><ul><li><strong>Fan-out / fan-in</strong> — N agents each analyze one module; orchestrator merges</li><li><strong>Writer + reviewer</strong> — separate contexts catch each other's blind spots</li><li><strong>Competing solutions</strong> — try two approaches in git worktrees, compare</li><li><strong>Parallel sessions</strong> — separate terminals on separate worktrees</li></ul></section>
 <section><h2><span class="emoji">🧠</span> Managing State & Context Between Agents</h2><ul><li>Sub-agents <strong>don't share memory</strong> — pass what they need in the prompt</li><li>Share durable state through <strong>files</strong>: plan.md, findings.md, PROGRESS.md</li><li>Ask for <strong>structured summaries</strong> (bullets, file:line) to keep returns small</li><li>Avoid two writers on the same files — use worktrees or sequence them</li><li>Git is the integration layer: one branch per agent, merge deliberately</li></ul></section>
 <section><h2><span class="emoji">🛡️</span> Reliability & Safety</h2><ul><li>Least-privilege tools per agent (reviewers: read-only)</li><li>Verify claims: re-run tests yourself; agents summarize optimistically</li><li>Cap iterations; define when to stop and escalate</li><li>Log hand-offs in a shared file for debugging</li><li>Keep a human approval gate before merge</li></ul></section>
-<section><h2><span class="emoji">🧪</span> Programmatic Orchestration</h2><pre><code class="language-bash"># Chain headless agents from a script
+<section><h2><span class="emoji">🧪</span> Programmatic Orchestration</h2><pre style="font-size:0.66em"><code class="language-bash"># Chain headless agents from a script
 claude -p &quot;Plan the refactor; write plan.md only&quot; --permission-mode plan
 claude -p &quot;Execute step 1 of plan.md; run tests&quot;  --allowedTools &quot;Edit&quot; &quot;Bash(python -m unittest:*)&quot;
 claude -p &quot;Review git diff against plan.md&quot;       --output-format json</code></pre><div class="highlight">For custom agents beyond the CLI, use the Claude Agent SDK (Python/TypeScript).</div></section>

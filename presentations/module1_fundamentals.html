@@ -420,6 +420,16 @@
         }
     </style>
 
+<style id="larger-text">
+.reveal h1{font-size:2em}.reveal h2{font-size:1.6em}.reveal h3{font-size:1.2em}
+.reveal ul,.reveal ol{font-size:1em;line-height:1.4}
+.reveal li{margin-bottom:8px}
+.reveal .highlight,.reveal .danger,.reveal .success{font-size:0.95em;line-height:1.35;padding:10px 14px;margin:12px 0}
+.reveal pre{font-size:0.75em}
+.reveal pre code{line-height:1.3}
+.reveal .lab-callout h1{font-size:1.6em}.reveal .lab-callout h2{font-size:1.25em}.reveal .lab-callout h3{font-size:1.1em}
+</style>
+
 <body>
 <div class="reveal"><div class="slides">
 <section class="title-slide"><div class="terraform-logo">🤖 Building with Claude Code</div><h1>Module 1: Claude Code Fundamentals</h1><p class="subtitle">From first install to your first delegated task</p></section>
@@ -441,11 +451,16 @@ npm install -g @anthropic-ai/claude-code   # needs Node 22+, no sudo
 claude --version
 cd my-project
 claude            # first run opens browser login</code></pre><div class="highlight">Auth options: Claude subscription (Pro/Max/Team/Enterprise), Anthropic Console API key, or Bedrock / Vertex AI. Check your installed version's docs for current details.</div></section>
-<section><h2><span class="emoji">⚙️</span> Configuration Layers</h2><div class="two-column"><div class="column"><pre><code class="language-text">~/.claude/settings.json          # user, all projects
-.claude/settings.json            # project, shared (commit)
-.claude/settings.local.json      # project, personal (gitignore)
-CLAUDE.md                        # project memory
-~/.claude/CLAUDE.md              # personal memory</code></pre></div><div class="column"><ul><li>Narrower scope overrides broader</li><li>Settings: permissions, env, model, hooks</li><li>CLAUDE.md: instructions Claude reads every session</li><li>Enterprise <em>managed</em> settings override all</li></ul></div></div></section>
+<section><h2><span class="emoji">⚙️</span> Configuration Layers</h2><div class="two-column"><div class="column"><pre><code class="language-text"># user, all projects
+~/.claude/settings.json
+# project, shared (commit)
+.claude/settings.json
+# project, personal (gitignore)
+.claude/settings.local.json
+# project memory
+CLAUDE.md
+# personal memory
+~/.claude/CLAUDE.md</code></pre></div><div class="column"><ul><li>Narrower scope overrides broader</li><li>Settings: permissions, env, model, hooks</li><li>CLAUDE.md: instructions Claude reads every session</li><li>Enterprise <em>managed</em> settings override all</li></ul></div></div></section>
 <section><h2><span class="emoji">📝</span> CLAUDE.md: Project Memory</h2><pre><code class="language-markdown"># Project: Orders Service
 ## Commands
 - Test: python -m unittest discover -s orders/tests -t .
@@ -460,9 +475,9 @@ CLAUDE.md                        # project memory
 /clear       wipe conversation
 /compact     summarize history
 /context     show context usage
-/usage       tokens &amp; spend (/cost alias)
+/usage       tokens &amp; spend
 /model       switch model</code></pre></div><div class="column"><pre><code class="language-text">/permissions manage tool access
-/agents      sub-agents (or edit .claude/agents/)
+/agents      sub-agents
 /mcp         MCP server status
 /rewind      restore a checkpoint
 /resume      reopen a session
