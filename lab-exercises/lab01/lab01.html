@@ -104,6 +104,24 @@ li.task-list-item,ul.task-list{list-style:none}
 First Task, and Context Handling</h1>
 <p><strong>Duration:</strong> 35 minutes | <strong>Difficulty:</strong>
 Introductory | <strong>Module:</strong> 1</p>
+<h2 id="about-the-course-project">About the Course Project</h2>
+<p>All six labs use one small codebase, <code>sample-app/</code>:
+<strong>Legacy Orders</strong>, a Python order-processing module (about
+60 lines). It reserves stock, prices orders, stores them and prints a
+revenue summary. It has no tests, no documentation, and bugs you will
+find yourself. Read <code>sample-app/README.md</code> for the full story
+and what each lab does with it.</p>
+<p><strong>Today&#39;s goal:</strong> learn to change an unfamiliar,
+untested codebase safely with Claude Code: understand it, test it, fix
+it, and keep the work recoverable.</p>
+<p><strong>How Claude Code works, in one minute:</strong> Claude Code
+runs on <em>your</em> machine. For each request it sends the model your
+prompt, your CLAUDE.md, the conversation so far and the list of tools it
+may use. The model replies with text or a request to use a tool, such as
+&quot;read this file&quot; or &quot;run this command&quot;. Claude Code checks permissions,
+runs the tool locally, and sends the result back. That loop repeats
+until the task is done. Only what ends up in the conversation is sent to
+the model, which is why Module 2 is about managing it.</p>
 <h2 id="objectives">Objectives</h2>
 <ul>
 <li>Install and authenticate Claude Code</li>
@@ -182,5 +200,61 @@ longer raises ZeroDivisionError</label></li>
 <h2 id="discussion">Discussion</h2>
 <p>What would you put in CLAUDE.md that Claude could not discover by
 itself?</p>
+<h2 id="troubleshooting-setup">Troubleshooting Setup</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude: command not found</code></td>
+<td>Open a <strong>new</strong> terminal (PATH updates need it). Re-run
+the installer. On macOS/Linux check <code>~/.local/bin</code> is on your
+PATH.</td>
+</tr>
+<tr>
+<td>Login page never opens, or loops</td>
+<td>Run <code>claude</code> again and copy the URL it prints into your
+browser. Behind a corporate proxy, ask your instructor about the API-key
+option.</td>
+</tr>
+<tr>
+<td><code>npm: command not found</code>, or Node too old</td>
+<td>Skip npm and use the native installer line for your OS. npm needs
+Node 22+.</td>
+</tr>
+<tr>
+<td><code>npm install -g</code> permission error</td>
+<td>Do not use <code>sudo</code>. Use the native installer instead.</td>
+</tr>
+<tr>
+<td>Windows: <code>cp</code> or <code>git</code> not recognized</td>
+<td>Use <strong>WSL</strong>, or install <strong>Git for
+Windows</strong> and open <strong>Git Bash</strong>.</td>
+</tr>
+<tr>
+<td><code>python</code> not found</td>
+<td>Try <code>python3</code>. On Windows install Python from python.org
+and tick &quot;Add to PATH&quot;.</td>
+</tr>
+<tr>
+<td><code>git commit</code> says &quot;Please tell me who you are&quot;</td>
+<td><code>git config --global user.name &quot;Your Name&quot;</code> and
+<code>git config --global user.email you@example.com</code></td>
+</tr>
+<tr>
+<td>Claude Code asks permission for everything</td>
+<td>Expected. Approve what you recognize.</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Run <code>claude doctor</code> and show your instructor the
+output.</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>
